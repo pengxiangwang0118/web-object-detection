@@ -1,215 +1,84 @@
-// ============================================================
-// Service Worker for YOLO 目标检测 Web 应用
-// 版本: v1
-// 缓存策略: HTML=NetworkFirst, CDN模型=CacheFirst, 其他=StaleWhileRevalidate
-// ============================================================
-
-const CACHE_NAME = 'v12-detection-v1';
-const MODEL_CACHE_NAME = 'yolo-model-cache';
-
-// 预缓存资源列表
-const PRECACHE_ASSETS = [
-  '/index_v12.html',
-  // '/knowledge_base.json', // 如果文件存在，取消此行注释
+// Cache the application, local model and TensorFlow.js for subsequent offline use.
+// All local URLs are resolved against the service worker scope, including on GitHub Pages.
+const CACHE_PREFIX = 'web-object-detection-';
+const CACHE_NAME = CACHE_PREFIX + 'v1';
+const LOCAL_ASSETS = [
+  './',
+  './index.html',
+  './knowledge_base.json',
+  './models/yolov8n_web_model/model.json',
+  './models/yolov8n_web_model/group1-shard1of4.bin',
+  './models/yolov8n_web_model/group1-shard2of4.bin',
+  './models/yolov8n_web_model/group1-shard3of4.bin',
+  './models/yolov8n_web_model/group1-shard4of4.bin',
+];
+const TFJS_URLS = [
+  'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js',
+  'https://unpkg.com/@tensorflow/tfjs@4.10.0/dist/tf.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.10.0/tf.min.js',
 ];
 
-// CDN 域名白名单 - 模型文件使用 CacheFirst 策略
-const CDN_HOSTS = [
-  'cdn.jsdelivr.net',
-  'jsd.cdn.zzko.cn',
-  'cdn.jsdmirror.com',
-];
+async function cacheTfjs(cache, url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    await cache.add(new Request(url, {mode: 'cors', cache: 'reload', signal: controller.signal}));
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
-// ============================================================
-// Install 事件 - 预缓存资源
-// ============================================================
-self.addEventListener('install', (event) => {
-  console.log('[SW] Install event');
-
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[SW] Pre-caching assets:', PRECACHE_ASSETS);
-      // 使用 { cache: 'reload' } 确保获取最新版本
-      return Promise.allSettled(
-        PRECACHE_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch((err) => {
-            console.warn(`[SW] Failed to precache ${url}:`, err);
-          })
-        )
-      );
-    })
-  );
-
-  // 立即激活，不等待旧 SW 退出
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(LOCAL_ASSETS.map(path => new Request(new URL(path, self.registration.scope), {cache: 'reload'})));
+    const results = await Promise.allSettled(TFJS_URLS.map(url => cacheTfjs(cache, url)));
+    if (!results.some(result => result.status === 'fulfilled')) {
+      throw new Error('TensorFlow.js could not be cached for offline use');
+    }
+    await self.skipWaiting();
+  })());
 });
 
-// ============================================================
-// Activate 事件 - 清理旧缓存
-// ============================================================
-self.addEventListener('activate', (event) => {
-  console.log('[SW] Activate event');
-
-  const validCaches = new Set([CACHE_NAME, MODEL_CACHE_NAME]);
-
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (!validCaches.has(cacheName)) {
-            console.log('[SW] Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
-
-  // 立即控制所有客户端
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
 
-// ============================================================
-// Fetch 事件 - 根据请求类型选择缓存策略
-// ============================================================
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
   const url = new URL(request.url);
-
-  // 只处理 GET 请求
-  if (request.method !== 'GET') {
-    return;
-  }
-
-  // 策略1: CDN 模型文件 -> CacheFirst (独立缓存空间)
-  if (isCDNModelRequest(url)) {
-    event.respondWith(cacheFirstModel(request));
-    return;
-  }
-
-  // 策略2: HTML 文件 -> NetworkFirst
-  if (isHTMLRequest(request)) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
-  // 策略3: 其他资源 -> StaleWhileRevalidate
-  event.respondWith(staleWhileRevalidate(request));
+  const scope = new URL(self.registration.scope);
+  const isLocal = url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
+  if (!isLocal && !TFJS_URLS.includes(request.url)) return;
+  event.respondWith(request.mode === 'navigate' ? networkFirst(request) : cacheFirst(request));
 });
 
-// ============================================================
-// 判断请求类型
-// ============================================================
-
-/** 是否为 CDN 模型文件请求 */
-function isCDNModelRequest(url) {
-  return CDN_HOSTS.some((host) => url.hostname === host);
-}
-
-/** 是否为 HTML 请求 */
-function isHTMLRequest(request) {
-  const accept = request.headers.get('accept') || '';
-  return (
-    accept.includes('text/html') ||
-    request.url.endsWith('.html') ||
-    request.url.endsWith('/')
-  );
-}
-
-// ============================================================
-// 缓存策略实现
-// ============================================================
-
-/**
- * NetworkFirst - 网络优先策略
- * 优先从网络获取，失败时回退到缓存 (适用于 HTML)
- */
 async function networkFirst(request) {
-  try {
-    const networkResponse = await fetch(request);
-
-    // 网络请求成功，更新缓存
-    if (networkResponse.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      cache.put(request, networkResponse.clone());
-    }
-
-    return networkResponse;
-  } catch (err) {
-    console.log('[SW] Network failed, falling back to cache:', request.url);
-
-    const cachedResponse = await caches.match(request);
-    if (cachedResponse) {
-      return cachedResponse;
-    }
-
-    // 如果是导航请求且缓存也没有，返回离线页面
-    if (request.mode === 'navigate') {
-      return caches.match('/index_v12.html');
-    }
-
-    // 无缓存可用，返回错误响应
-    return new Response('Network error and no cache available', {
-      status: 503,
-      statusText: 'Service Unavailable',
-    });
-  }
-}
-
-/**
- * CacheFirst - 缓存优先策略 (适用于 CDN 模型文件)
- * 优先从缓存获取，缓存未命中时从网络获取并缓存
- * 使用独立的 yolo-model-cache 存储空间
- */
-async function cacheFirstModel(request) {
-  const cache = await caches.open(MODEL_CACHE_NAME);
-  const cachedResponse = await cache.match(request);
-
-  if (cachedResponse) {
-    console.log('[SW] Model cache hit:', request.url);
-    return cachedResponse;
-  }
-
-  console.log('[SW] Model cache miss, fetching:', request.url);
-
-  try {
-    const networkResponse = await fetch(request);
-
-    if (networkResponse.ok) {
-      // 模型文件可能很大，clone 后存入缓存
-      cache.put(request, networkResponse.clone());
-    }
-
-    return networkResponse;
-  } catch (err) {
-    console.error('[SW] Failed to fetch model:', request.url, err);
-    return new Response('Model unavailable', {
-      status: 503,
-      statusText: 'Service Unavailable',
-    });
-  }
-}
-
-/**
- * StaleWhileRevalidate - 重新验证策略 (适用于其他资源)
- * 先返回缓存，同时在后台更新缓存
- */
-async function staleWhileRevalidate(request) {
   const cache = await caches.open(CACHE_NAME);
-  const cachedResponse = await cache.match(request);
+  try {
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    return (await cache.match(request)) || (await cache.match(new URL('./index.html', self.registration.scope).href)) ||
+      new Response('The application is unavailable offline.', {status: 503});
+  }
+}
 
-  // 后台更新：无论缓存是否命中，都发起网络请求更新缓存
-  const fetchPromise = fetch(request)
-    .then((networkResponse) => {
-      if (networkResponse.ok) {
-        cache.put(request, networkResponse.clone());
-      }
-      return networkResponse;
-    })
-    .catch((err) => {
-      console.log('[SW] Background fetch failed:', request.url);
-    });
-
-  // 缓存命中则直接返回，否则等待网络响应
-  return cachedResponse || fetchPromise;
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  try {
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    return new Response('This resource is unavailable offline.', {status: 503});
+  }
 }

@@ -1,0 +1,2 @@
+# Preserve the imported model and metadata exactly as provided by the source.
+models/yolov8n_web_model/** -text
