@@ -1,7 +1,7 @@
 // Cache the application, local model and TensorFlow.js for subsequent offline use.
 // All local URLs are resolved against the service worker scope, including on GitHub Pages.
 const CACHE_PREFIX = 'web-object-detection-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const LOCAL_ASSETS = [
   './',
   './index.html',

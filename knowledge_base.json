@@ -2,126 +2,126 @@
   "person": {
     "title": "Person",
     "sub": "PERSON · PRIMATE MAMMAL",
-    "desc": "Humans (Homo sapiens) are social primates with highly developed language, reasoning, and cooperative abilities. They walk upright, use tools, and pass knowledge and culture between generations. More than eight billion people live across the world."
+    "desc": "Humans (Homo sapiens) are social primates with a highly developed cerebral cortex, supporting complex reasoning, language, and cooperation. People walk upright, use their hands to make and operate tools, and have built diverse societies and civilizations. More than eight billion people live around the world. Self-awareness, creativity, and the transmission of culture are important features of human life."
   },
   "bicycle": {
     "title": "Bicycle",
     "sub": "BICYCLE · HUMAN-POWERED VEHICLE",
-    "desc": "A bicycle is a human-powered, usually two-wheeled vehicle with a frame, wheels, pedals, and a drivetrain. Early bicycle prototypes date to Karl von Drais in 1817. Bicycles are used for transport, recreation, and competitive sport, including the Tour de France."
+    "desc": "A bicycle is a human-powered, usually two-wheeled vehicle made up of a frame, wheels, pedals, and a drivetrain. Karl von Drais created an early bicycle prototype in 1817. Cycling is a low-impact way to travel; the original collection compares the food energy used over 100 km with roughly one liter of gasoline. Cycling is also an Olympic sport, and the Tour de France is one of its best-known races. Around a billion bicycles are used worldwide."
   },
   "car": {
     "title": "Car",
     "sub": "CAR · PASSENGER VEHICLE",
-    "desc": "A car is a road vehicle designed primarily to carry passengers, typically powered by an internal combustion engine or an electric motor. Karl Benz patented an early modern automobile in 1886. Modern cars combine a chassis and body with electrical, safety, and driver-assistance systems."
+    "desc": "A car is a road vehicle designed to carry passengers, typically powered by an internal combustion engine or an electric motor. Karl Benz patented an early modern automobile in 1886. More than a billion cars are in use worldwide. Cars combine a powertrain, chassis, body, and electrical systems; electric vehicles and automated-driving technology continue to develop."
   },
   "motorcycle": {
     "title": "Motorcycle",
     "sub": "MOTORCYCLE · MOTORIZED TWO-WHEELER",
-    "desc": "A motorcycle is a motorized vehicle with two or sometimes three wheels. Designs range from commuter and touring motorcycles to racing and off-road models. Motorcycles are used for daily transport and competitive events such as MotoGP."
+    "desc": "A motorcycle is a motorized vehicle with two or sometimes three wheels, valued for maneuverability and relatively low fuel consumption. Gottlieb Daimler built an early motorcycle in 1885. Designs include street, sport, cruiser, and off-road models. Motorcycles are important for daily transport in many parts of Southeast Asia and Africa, and races such as MotoGP attract an international following."
   },
   "bus": {
     "title": "Bus",
     "sub": "BUS · PUBLIC TRANSPORT VEHICLE",
-    "desc": "A bus carries multiple passengers, often along a scheduled public transport route. Modern fleets include diesel, hybrid, and electric vehicles. Bus rapid transit systems use features such as dedicated lanes and stations to improve service."
+    "desc": "A bus carries multiple passengers, often along a scheduled public transport route. A horse-drawn public service operated in Paris in 1662. Many modern buses carry dozens of passengers and help move people efficiently through cities. Electric buses have become common in places such as Shenzhen, while bus rapid transit systems use dedicated infrastructure to increase capacity and reliability."
   },
   "truck": {
     "title": "Truck",
     "sub": "TRUCK · FREIGHT VEHICLE",
-    "desc": "A truck is a motor vehicle designed to carry goods. Trucks range from light commercial vehicles to heavy long-haul vehicles and are central to road logistics. Driver-assistance and automated-driving systems are being developed for freight transport."
+    "desc": "A truck is a motor vehicle designed to carry goods and is central to road logistics. Trucks range from light and medium commercial vehicles to heavy long-haul vehicles weighing many tonnes. The original collection cites an estimate of around 75% for road freight, although the share depends on the region and how freight is measured. Drivers support supply chains over long distances, and automated-driving systems are being developed to help address challenges such as fatigue."
   },
   "boat": {
     "title": "Boat",
     "sub": "BOAT · WATERCRAFT",
-    "desc": "A boat is a watercraft supported by buoyancy. Boats and ships range from canoes and fishing boats to large passenger and cargo vessels. Marine propulsion has evolved from sails and steam to diesel and electric systems; container ships have transformed international trade."
+    "desc": "A boat is a watercraft supported by buoyancy, and people have used simple craft such as dugout canoes for thousands of years. Modern vessels range from fishing boats and speedboats to cruise ships and large cargo carriers. Ships carry a large share of international trade by volume. Marine propulsion has evolved from sails and steam to diesel and electric systems, while container shipping has transformed global trade."
   },
   "bird": {
     "title": "Bird",
     "sub": "BIRD · FEATHERED VERTEBRATE",
-    "desc": "Birds are warm-blooded, egg-laying vertebrates with feathers and wings. Species vary greatly in size and behavior, from hummingbirds to ostriches. Birds descend from theropod dinosaurs; many migrate long distances, and some are accomplished vocal mimics."
+    "desc": "Birds are warm-blooded, egg-laying vertebrates with feathers and wings. Roughly ten thousand species are known, ranging from tiny hummingbirds to ostriches. Birds descend from theropod dinosaurs. Some albatrosses can spend months in flight, while Arctic terns migrate vast distances between polar regions. Many birds are known for their songs, and some can imitate other sounds."
   },
   "cat": {
     "title": "Cat",
     "sub": "CAT · DOMESTIC FELINE",
-    "desc": "The domestic cat (Felis catus) is a small feline kept as a companion animal around the world. Cats have sensitive hearing, good low-light vision, and a strong sense of balance. They often sleep for many hours a day and communicate through body language and vocalizations, including purring."
+    "desc": "The domestic cat (Felis catus) is a small feline whose relationship with people began thousands of years ago in the Near East. Cats have sensitive hearing and good low-light vision; they commonly sleep for 12 to 16 hours a day. Their purring often falls in the range of roughly 25 to 150 Hz, and possible effects on healing have been studied. Hundreds of millions of pet cats live around the world, and cat videos are popular online."
   },
   "dog": {
     "title": "Dog",
     "sub": "DOG · DOMESTIC CANINE",
-    "desc": "The domestic dog (Canis lupus familiaris) descends from wolves and has lived alongside humans for thousands of years. Dog breeds vary widely in size and appearance. Their sense of smell supports roles in search and rescue, detection, assistance, and companionship."
+    "desc": "The domestic dog (Canis lupus familiaris) descends from wolves and has lived alongside humans for thousands of years. Hundreds of breeds range in size from Chihuahuas to Great Danes, and hundreds of millions are kept as pets. Their sensitive sense of smell supports search and rescue, detection, assistance, and companionship. Some trained dogs can learn many words or cues; comparisons with young children's abilities depend on the task studied."
   },
   "horse": {
     "title": "Horse",
     "sub": "HORSE · EQUINE MAMMAL",
-    "desc": "Horses are large domesticated mammals valued for speed and endurance. They have played major roles in transport, agriculture, and warfare, and remain important in equestrian sport. The term horsepower is still used as a unit of power."
+    "desc": "Horses are large domesticated mammals known for speed and endurance, with some capable of running at around 70 km/h. They were domesticated thousands of years ago and have played major roles in transport, agriculture, and warfare. The term horsepower remains a unit of power. Horses can form long-lasting associations with people, and equestrian events bring horses and riders together at the Olympic Games."
   },
   "cow": {
     "title": "Cow",
     "sub": "COW · DOMESTIC CATTLE",
-    "desc": "Cattle are domesticated ruminants with a four-compartment stomach that helps them digest fibrous plants. They provide milk, meat, leather, and, in some settings, agricultural labor. Cattle also hold cultural and religious significance in many communities."
+    "desc": "Cattle were domesticated thousands of years ago and are important livestock in many parts of the world. They are ruminants with a four-compartment stomach that helps them digest fibrous plants. Around a billion cattle provide milk, meat, leather, and, in some settings, agricultural labor. A dairy cow's annual milk yield can reach several thousand liters, depending on breed and management. Cattle also hold cultural and religious significance, including in Hindu traditions."
   },
   "elephant": {
     "title": "Elephant",
     "sub": "ELEPHANT · LARGE LAND MAMMAL",
-    "desc": "Elephants are the largest living land mammals. Their versatile trunks help them feed, drink, and interact with their surroundings. Elephant herds have strong social bonds, and wild populations face threats including habitat loss and poaching."
+    "desc": "Elephants are the largest living land mammals, and large individuals can weigh more than six tonnes. They have large brains, strong memories, and close family bonds; herds are often led by an older female. Their trunks contain many thousands of muscle units and can perform both powerful and delicate tasks. Elephants also show responses to dead companions. Wild populations face threats including habitat loss and poaching."
   },
   "chair": {
     "title": "Chair",
     "sub": "CHAIR · SEATING FURNITURE",
-    "desc": "A chair is a piece of furniture designed to support a seated person, commonly with a backrest. Chairs have been made from materials including wood, metal, and plastic. Ergonomic designs aim to provide comfort and support."
+    "desc": "A chair is a piece of furniture designed to support a seated person, commonly with a backrest. Chairs appeared in ancient Egypt, where elaborate examples could indicate status. Modern chairs use materials including wood, metal, and plastic, and ergonomic designs aim to improve support and comfort. The electric chair is a very different, historically notable use of the form; the Eames lounge chair is a well-known furniture design."
   },
   "couch": {
     "title": "Couch",
     "sub": "COUCH · UPHOLSTERED SEATING",
-    "desc": "A couch or sofa is an upholstered piece of furniture designed for sitting or reclining. Modern couches use a range of frames, springs, and cushions. They are commonly used in living rooms for relaxation and social gatherings."
+    "desc": "A couch or sofa is upholstered furniture designed for several people to sit or recline. Its history reaches back to ancient seating, and modern sofas became more widespread as spring technology developed in the nineteenth century. They are common settings for family gatherings and relaxation; the expression 'couch potato' describes someone who spends excessive time watching television. Cushions may use feathers, foam, or memory foam, and a durable sofa can last for many years."
   },
   "tv": {
     "title": "Television",
     "sub": "TV · AUDIOVISUAL DISPLAY",
-    "desc": "A television receives or displays video and audio content. The technology has developed from early electronic sets and cathode-ray tubes to flat-panel displays. Smart televisions can also provide streaming, games, and other networked services."
+    "desc": "A television receives or displays video and audio content. Philo Farnsworth demonstrated an early all-electronic television system in 1927. Display technology has progressed from black-and-white sets and cathode-ray tubes to color flat panels and OLED. Smart televisions can provide streaming, games, and other networked services; billions of people use television for information and entertainment. High-resolution formats such as 4K and 8K offer greater image detail."
   },
   "laptop": {
     "title": "Laptop",
     "sub": "LAPTOP · PORTABLE COMPUTER",
-    "desc": "A laptop is a portable personal computer that combines a display, keyboard, and computing hardware in one unit. Models range from lightweight machines for everyday work to high-performance systems for gaming and professional applications. Laptops are widely used for study, travel, and remote work."
+    "desc": "A laptop is a portable personal computer that combines a display, keyboard, and computing hardware in a folding case. Toshiba introduced the T1100 in 1985 as an early commercially successful laptop. Many modern models weigh around one to two kilograms, though size and performance vary. Laptops are widely used for work, study, and remote work, with products ranging from lightweight machines to gaming systems."
   },
   "keyboard": {
     "title": "Keyboard",
     "sub": "KEYBOARD · INPUT DEVICE",
-    "desc": "A keyboard enters characters and commands into a computer or other device. QWERTY remains a widely used layout. Keyboards may use mechanical or membrane switches and can include features such as backlighting and programmable keys."
+    "desc": "A keyboard enters characters and commands into a computer or other device. Christopher Sholes developed the QWERTY layout in the nineteenth century, and it remains widely used. Mechanical keyboards are popular for their distinct feel and feedback; switches such as blue, red, and brown types have different characteristics. Modern keyboards may also offer backlighting and programmable keys. The term 'keyboard warrior' describes a person who is aggressively outspoken online."
   },
   "cell phone": {
     "title": "Cell phone",
     "sub": "CELL PHONE · MOBILE DEVICE",
-    "desc": "A cell phone is a portable device for mobile communication. Modern smartphones combine calling and messaging with photography, navigation, internet access, and many other applications. Martin Cooper made an early handheld mobile phone call in 1973."
+    "desc": "A cell phone is a portable device for mobile communication, used by billions of people worldwide. Motorola engineer Martin Cooper made an early handheld mobile phone call in 1973. Modern smartphones combine calling and messaging with photography, navigation, internet access, payments, and other applications. Some phone cameras exceed 100 megapixels and use computational techniques to improve low-light images. Mobile devices have helped popularize social media, short video, and mobile payments."
   },
   "bottle": {
     "title": "Bottle",
     "sub": "BOTTLE · LIQUID CONTAINER",
-    "desc": "A bottle is a container commonly used to store liquids. Bottles can be made from glass, plastic, or metal and come in many forms, from beverage and medicine bottles to insulated flasks. Reuse and recycling can help reduce waste."
+    "desc": "A bottle is a container commonly used to store liquids and can be made from glass, plastic, or metal. Ancient Egyptian containers date back thousands of years. Large-scale production of plastic bottles has raised concerns about waste and pollution. The familiar Coca-Cola contour bottle dates to 1915, while vacuum-insulated bottles can keep drinks hot or cold for hours. Bottles are used for products ranging from perfume to medicine."
   },
   "cup": {
     "title": "Cup",
     "sub": "CUP · DRINKING VESSEL",
-    "desc": "A cup is a small vessel used to hold drinks. Cups are made from materials such as ceramic, glass, metal, and paper, with designs ranging from teacups to insulated travel mugs. Reusable cups can reduce the need for disposable alternatives."
+    "desc": "A cup is a small vessel used to hold drinks. Designs have evolved from pottery and porcelain to glass and insulated travel mugs. Billions of cups of coffee are consumed each day, and mugs are a familiar everyday design. Fine porcelain teacups are part of Chinese tea culture. Large numbers of disposable paper cups are also used worldwide, making reusable alternatives an important way to reduce waste."
   },
   "book": {
     "title": "Book",
     "sub": "BOOK · INFORMATION MEDIUM",
-    "desc": "A book presents written or illustrated information for reading and reference. Papermaking and printing helped make books more widely available, while modern publishing also includes electronic books. Books remain important to education, literature, and the preservation of knowledge."
+    "desc": "A book presents written or illustrated information for reading and reference. Early recorded works appeared on clay tablets in ancient Mesopotamia; papermaking and printing in China later helped spread written knowledge. Gutenberg developed a European movable-type press around the middle of the fifteenth century. Millions of new titles are published worldwide, and works by authors such as Shakespeare and Tolstoy remain widely read. Electronic books provide another convenient way to read."
   },
   "clock": {
     "title": "Clock",
     "sub": "CLOCK · TIMEKEEPING INSTRUMENT",
-    "desc": "A clock measures and displays time. Timekeeping devices have evolved from sundials and water clocks to mechanical, quartz, and atomic clocks. Clocks are used in homes, public spaces, scientific systems, and wearable devices."
+    "desc": "A clock measures and displays time. Early timekeeping devices included sundials and water clocks; mechanical clocks appeared in medieval Europe, and pendulum clocks improved accuracy. Modern quartz and atomic clocks provide much greater precision. Famous public clocks have become landmarks, while smartwatches combine timekeeping with communication and health features. A day contains 24 hours for everyone."
   },
   "umbrella": {
     "title": "Umbrella",
     "sub": "UMBRELLA · WEATHER PROTECTION",
-    "desc": "An umbrella is a portable canopy used for protection from rain or sun. It normally consists of fabric stretched over ribs attached to a shaft and handle. Umbrellas have a long history and are available in both folding and full-length designs."
+    "desc": "An umbrella is a portable canopy used for protection from rain or sun, normally made of fabric stretched over ribs attached to a shaft and handle. Early umbrellas appeared thousands of years ago in places including China and Egypt and were often used for shade. The English word comes from the Latin 'umbra', meaning shade. Folding designs make umbrellas easier to carry, and China is a major producer. Umbrellas also appear as cultural and romantic motifs in literature and film."
   },
   "backpack": {
     "title": "Backpack",
     "sub": "BACKPACK · SHOULDER-BORNE BAG",
-    "desc": "A backpack carries belongings on the back using shoulder straps, leaving the hands free. Designs range from school and commuter bags to framed hiking packs. Modern backpacks may include padded laptop compartments, adjustable supports, and other specialized features."
+    "desc": "A backpack carries belongings on the back using shoulder straps, leaving the hands free. Modern designs have roots in military packs and became common in civilian use after the First World War. Outdoor designers such as Dick Kelty helped popularize framed hiking packs. Backpacks are used by students, commuters, and travelers, and may include laptop compartments, adjustable supports, or charging ports. The backpack market is a substantial part of the global luggage industry."
   }
 }
